@@ -1,0 +1,20 @@
+{
+  "feature_id": "FEAT-003",
+  "title": "Output Formatters",
+  "component": "formatters",
+  "priority": "P0",
+  "status": "new",
+  "type": "feature",
+  "created_date": "2026-01-03",
+  "started_date": null,
+  "updated_date": "2026-01-03",
+  "completed_date": null,
+  "assigned_to": null,
+  "tags": ["output", "cli", "prometheus", "json"],
+  "estimated_effort": "small",
+  "dependencies": ["FEAT-001", "FEAT-002"],
+  "description": "Implement output formatters for human-readable tables, JSON, and Prometheus recording rules. Also implement the CLI interface that ties everything together.",
+  "business_value": "high",
+  "technical_complexity": "low",
+  "user_impact": "Enables users to get output in their preferred format, including copy-paste ready Prometheus rules"
+}
