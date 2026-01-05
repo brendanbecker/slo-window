@@ -10,7 +10,7 @@ dependencies = []
 slo-window = "slo_window.cli:main"
 
 [build-system]
-requires = ["setuptools>=65.5.0", "wheel"]
+requires = []
 build-backend = "setuptools.build_meta"
 
 [tool.uv]
