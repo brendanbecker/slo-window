@@ -54,10 +54,29 @@
 **Notes:** Added pytest coverage that parses the output string to ensure alerts, ratios, and labels appear per window.
 
 ### Section 4: CLI Interface
-- [ ] Create `src/slo_window/cli.py`
-- [ ] Implement argument parsing
-- [ ] Implement `main()`
-- [ ] Create `__main__.py`
+- [x] Create `src/slo_window/cli.py`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- CLI module exists and drives formatter selection
+**Notes:** Added a dedicated parser module that wires the calculator, formatters, and helpers into a cohesive interface.
+
+- [x] Implement argument parsing  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Accepts documented arguments (`--target`, `--window`, `--budget`, `--format`, etc.) and validates window/budget values.
+**Notes:** Parsed arguments include custom windows support and inline budget consumption validation with user-friendly errors.
+
+- [x] Implement `main()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Main constructs the SLO config, computes burn rates, and prints the selected formatter output.
+**Notes:** `main()` now dispatches to human/json/prometheus formatters, enforces service requirements, and returns an exit code for scripting.
+
+- [x] Create `__main__.py`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Allows `python -m slo_window` to delegate to the CLI entry point.
+**Notes:** `__main__` imports `main()` and exits with its return code for entry-point compatibility.
 
 ### Section 5: Entry Point
 - [ ] Update `pyproject.toml`

@@ -1,0 +1,10 @@
+[project]
+name = "slo-window"
+version = "0.1.0"
+description = "CLI for computing SLO burn rate thresholds"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+slo-window = "slo_window.cli:main"
