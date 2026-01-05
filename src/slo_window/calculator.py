@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from slo_window.models import AlertWindow, ErrorBudget, SLOConfig
+from slo_window.models import AlertWindow, BurnRateResult, ErrorBudget, SLOConfig
 
 
 DEFAULT_WINDOWS: list[tuple[str, int, float]] = [
@@ -126,3 +126,15 @@ def calculate_burn_rates(budget: ErrorBudget, windows: list[tuple[str, int, floa
         )
 
     return results
+
+
+def compute_all(
+    config: SLOConfig,
+    windows: list[tuple[str, int, float]] | None = None,
+) -> BurnRateResult:
+    """Run the full burn rate pipeline for the provided SLO configuration."""
+
+    active_windows = windows if windows is not None else DEFAULT_WINDOWS
+    budget = calculate_error_budget(config)
+    alert_windows = calculate_burn_rates(budget, active_windows)
+    return BurnRateResult(config=config, budget=budget, windows=alert_windows)

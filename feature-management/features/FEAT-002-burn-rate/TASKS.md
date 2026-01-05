@@ -47,8 +47,19 @@
 **Notes:** Added `tests/test_burn_rate.py` and ran `uv run pytest tests/test_calculator.py tests/test_burn_rate.py` (via `UV_CACHE_DIR=.uv-cache`, `PYTHONPATH=src`) to cover the new logic.
 
 ### Section 4: Full Pipeline
-- [ ] Implement `compute_all()`
-- [ ] Add integration test
+#### TASK-007: Implement `compute_all()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Calculate error budget via FEAT-001 and build windows using `calculate_burn_rates`
+- Return a `BurnRateResult` that carries config, budget, and generated windows
+**Notes:** Added `compute_all()` to `src/slo_window/calculator.py`, defaulting to `DEFAULT_WINDOWS` while accepting custom tuples and returning the aggregated dataclass.
+
+#### TASK-008: Add integration test for full pipeline  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Assert `compute_all()` returns expected thresholds for Google SRE windows
+- Verify custom window overrides still compute thresholds correctly
+**Notes:** Added integration coverage in `tests/test_burn_rate.py` and executed `UV_CACHE_DIR=.uv-cache PYTHONPATH=src uv run pytest tests/test_calculator.py tests/test_burn_rate.py`.
 
 ## Acceptance Criteria
 - [ ] Burn rates match SRE book
