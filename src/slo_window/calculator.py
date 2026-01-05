@@ -5,6 +5,16 @@ from __future__ import annotations
 from slo_window.models import ErrorBudget, SLOConfig
 
 
+DEFAULT_WINDOWS: list[tuple[str, int, float]] = [
+    ("1h", 60, 14.4),
+    ("6h", 360, 6.0),
+    ("1d", 1440, 3.0),
+    ("3d", 4320, 1.0),
+]
+
+_WINDOWS_BY_NAME = {name.lower(): (name, duration, burn_rate) for name, duration, burn_rate in DEFAULT_WINDOWS}
+
+
 def parse_window(window_str: str) -> int:
     """Return the window size in whole days from a window string.
 
@@ -38,6 +48,26 @@ def parse_window(window_str: str) -> int:
         return value // 24
 
     raise ValueError("window_str must end with 'd' or 'h'")
+
+
+def parse_custom_windows(windows_str: str) -> list[tuple[str, int, float]]:
+    """Parse comma-delimited window keys into full window configurations."""
+
+    if windows_str is None:
+        raise ValueError("windows_str must be provided")
+
+    entries = [entry.strip() for entry in windows_str.split(",") if entry.strip()]
+    if not entries:
+        return []
+
+    windows: list[tuple[str, int, float]] = []
+    for entry in entries:
+        normalized = entry.lower()
+        if normalized not in _WINDOWS_BY_NAME:
+            raise ValueError(f"Unknown window name '{entry}'")
+        windows.append(_WINDOWS_BY_NAME[normalized])
+
+    return windows
 
 
 def calculate_error_budget(config: SLOConfig) -> ErrorBudget:

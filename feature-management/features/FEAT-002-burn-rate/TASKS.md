@@ -18,8 +18,18 @@
 **Notes:** Added `BurnRateResult` dataclass to represent aggregated burn rate outputs.
 
 ### Section 2: Window Configuration
-- [ ] Define `DEFAULT_WINDOWS` constant
-- [ ] Implement `parse_custom_windows()`
+#### TASK-003: Define `DEFAULT_WINDOWS` constant  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Expose `DEFAULT_WINDOWS` with the Google SRE defaults (1h, 6h, 1d, 3d)
+**Notes:** Added the constant to `src/slo_window/calculator.py` to share canonical window tuples throughout the burn rate code.
+
+#### TASK-004: Implement `parse_custom_windows()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Parse comma-delimited window identifiers into `(name, duration_minutes, burn_rate)` tuples
+- Validate names against the default window set
+**Notes:** Added `parse_custom_windows` to `src/slo_window/calculator.py` with normalization and validation logic that leverages the default window map.
 
 ### Section 3: Burn Rate Calculation
 - [ ] Implement `calculate_burn_rates()`
