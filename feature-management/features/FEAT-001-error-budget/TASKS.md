@@ -25,9 +25,26 @@
 **Notes:** Lightweight dataclass records the key outcome values for the calculator
 
 ### Section 2: Window Parsing
-- [ ] Create `src/slo_window/calculator.py`
-- [ ] Implement `parse_window()`
-- [ ] Add unit tests for window parsing
+### TASK-004: Create `src/slo_window/calculator.py`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Module hosts the window parsing helper so downstream services can import it
+- File exists inside `src/slo_window` with an explanatory docstring
+**Notes:** Added the calculator module to hold parsing and future calculation helpers
+
+### TASK-005: Implement `parse_window()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Turns window strings like `30d` and `24h` into whole-day counts
+- Raises `ValueError` for empty, malformed, or non-day-aligned hour strings
+**Notes:** Ensures only positive durations and full-day hours are accepted, with clear errors
+
+### TASK-006: Add unit tests for window parsing  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Tests cover day and hour parsing, whitespace/case handling, and invalid inputs
+- Tests live in `tests/test_calculator.py`
+**Notes:** pytest suite now exercises the new helper and guards bad inputs
 
 ### Section 3: Error Budget Calculation
 - [ ] Implement `calculate_error_budget()`
