@@ -39,8 +39,19 @@
 **Notes:** Added `tests/test_formatters.py` that parses the formatter output, checks all keys, and ensures indentation is preserved.
 
 ### Section 3: Prometheus Formatter
-- [ ] Implement `format_prometheus()`
-- [ ] Add unit test
+- [x] Implement `format_prometheus()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Emit Prometheus groups/comments that reference the provided service
+- Each alert window becomes a recording rule with the correct ratio and burn rate labels
+**Notes:** Produced multi-rule YAML with inline explanations, ratio comparisons, and service-scoped labels.
+
+- [x] Add unit test  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Rules exist for every configured window and include the stringified ratio from `BurnRateResult`
+- Formatter rejects empty service names and surfaces the service label in each rule
+**Notes:** Added pytest coverage that parses the output string to ensure alerts, ratios, and labels appear per window.
 
 ### Section 4: CLI Interface
 - [ ] Create `src/slo_window/cli.py`

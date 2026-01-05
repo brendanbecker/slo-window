@@ -5,7 +5,7 @@ import json
 import pytest
 
 from slo_window.calculator import compute_all
-from slo_window.formatters import format_json
+from slo_window.formatters import format_json, format_prometheus
 from slo_window.models import SLOConfig
 
 
@@ -44,3 +44,38 @@ def test_format_json_is_pretty_printed():
     assert output.count("\n") >= 3
     # Ensure indenting is present by looking for two spaces before a nested field
     assert "  \"windows\"" in output
+
+
+def _format_ratio(value: float) -> str:
+    formatted = f"{value:.6f}"
+    if "." in formatted:
+        formatted = formatted.rstrip("0").rstrip(".")
+    return formatted
+
+
+def test_format_prometheus_includes_rules_for_each_window():
+    config = SLOConfig(target=99.9, window_days=30)
+    result = compute_all(config)
+
+    service = "api-gateway"
+    output = format_prometheus(result, service)
+
+    assert output.startswith(f"# SLO Alert Thresholds for {service}")
+    assert "groups:" in output
+    assert f"name: slo-{service}-burn-rate" in output
+    assert f'service="{service}"' in output
+
+    for window in result.windows:
+        ratio = _format_ratio(window.error_threshold_ratio)
+        assert f"alert: SLOBurnRateHigh_{window.name}" in output
+        assert f") > {ratio}" in output
+        assert f'window: {window.name}' in output
+        assert f'burn_rate: "{window.burn_rate:.1f}"' in output
+
+
+def test_format_prometheus_requires_service_name():
+    config = SLOConfig(target=99.9, window_days=30)
+    result = compute_all(config)
+
+    with pytest.raises(ValueError):
+        format_prometheus(result, "  ")

@@ -52,6 +52,33 @@ def format_json(result: BurnRateResult) -> str:
     return json.dumps(payload, indent=2)
 
 
+def format_prometheus(result: BurnRateResult, service: str) -> str:
+    """Generate Prometheus recording rules for the burn rate windows."""
+
+    service_name = service.strip()
+    if not service_name:
+        raise ValueError("service name is required for Prometheus output")
+
+    header = _build_header(result)
+    budget_line = _build_budget(result)
+    service_slug = _slugify_service_name(service_name)
+
+    lines: list[str] = [
+        f"# SLO Alert Thresholds for {service_name}",
+        f"# {header}",
+        f"# {budget_line}",
+        "",
+        "groups:",
+        f"  - name: slo-{service_slug}-burn-rate",
+        "    rules:",
+    ]
+
+    for window in result.windows:
+        lines.extend(_build_prometheus_rule(window, service_name))
+
+    return "\n".join(lines)
+
+
 def _serialize_window(window: AlertWindow) -> dict[str, float | int | str]:
     seconds = window.error_threshold_minutes * 60
     return {
@@ -102,6 +129,42 @@ def _format_decimal(value: float, precision: int) -> str:
     if "." in formatted:
         formatted = formatted.rstrip("0").rstrip(".")
     return formatted
+
+
+def _build_prometheus_rule(window: AlertWindow, service: str) -> list[str]:
+    ratio = _format_decimal(window.error_threshold_ratio, 6)
+    burn_rate_label = f"{window.burn_rate:.1f}"
+    return [
+        f"      - alert: SLOBurnRateHigh_{window.name}",
+        "        expr: |",
+        "          (",
+        f'            sum(rate(http_requests_total{{service="{service}",status=~"5.."}}[{window.name}]))',
+        "            /",
+        f'            sum(rate(http_requests_total{{service="{service}"}}[{window.name}]))',
+        f"          ) > {ratio}",
+        "        for: 2m",
+        "        labels:",
+        "          severity: critical",
+        f"          window: {window.name}",
+        f'          burn_rate: "{burn_rate_label}"',
+        f'          service: "{service}"',
+    ]
+
+
+def _slugify_service_name(service: str) -> str:
+    normalized = service.strip().lower()
+    components: list[str] = []
+
+    for char in normalized:
+        if char.isalnum():
+            components.append(char)
+        elif char in {"-", "_"}:
+            components.append("-")
+        else:
+            components.append("-")
+
+    slug = "".join(components).strip("-")
+    return slug or "service"
 
 
 def _render_plain(
