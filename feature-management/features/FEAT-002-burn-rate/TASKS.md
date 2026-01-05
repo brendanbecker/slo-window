@@ -5,8 +5,17 @@
 ## Progress
 
 ### Section 1: Data Models
-- [ ] Define `AlertWindow` dataclass
-- [ ] Define `BurnRateResult` dataclass
+#### TASK-001: Define `AlertWindow` dataclass  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Declare `AlertWindow` with name, duration, burn_rate, and threshold fields
+**Notes:** Added `AlertWindow` dataclass to `src/slo_window/models.py` to capture per-window configurations.
+
+#### TASK-002: Define `BurnRateResult` dataclass  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Aggregate `SLOConfig`, `ErrorBudget`, and list of `AlertWindow` instances
+**Notes:** Added `BurnRateResult` dataclass to represent aggregated burn rate outputs.
 
 ### Section 2: Window Configuration
 - [ ] Define `DEFAULT_WINDOWS` constant

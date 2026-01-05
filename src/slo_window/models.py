@@ -19,3 +19,23 @@ class ErrorBudget:
     total_minutes: float
     target_decimal: float
     window_minutes: float
+
+
+@dataclass
+class AlertWindow:
+    """Represents an alerting window with its burn rate configuration."""
+
+    name: str
+    duration_minutes: int
+    burn_rate: float
+    error_threshold_minutes: float
+    error_threshold_ratio: float
+
+
+@dataclass
+class BurnRateResult:
+    """Aggregates burn rate calculations for a set of windows."""
+
+    config: SLOConfig
+    budget: ErrorBudget
+    windows: list[AlertWindow]
