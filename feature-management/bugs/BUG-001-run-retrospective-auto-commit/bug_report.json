@@ -1,0 +1,11 @@
+{
+  "id": "BUG-001",
+  "title": "run-retrospective tool doesn't commit changes",
+  "component": "workflow",
+  "priority": "P1",
+  "status": "new",
+  "created_date": "2026-01-04",
+  "created_by": "create-work-item skill",
+  "description": "run-retrospective completes without committing updated backlog or metadata files, leaving the working tree dirty.",
+  "labels": ["bug", "needs-triage"]
+}
