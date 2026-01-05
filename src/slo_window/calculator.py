@@ -43,6 +43,16 @@ def parse_window(window_str: str) -> int:
 def calculate_error_budget(config: SLOConfig) -> ErrorBudget:
     """Compute the error budget values for a given SLO configuration."""
 
+    if config.window_days <= 0:
+        raise ValueError(f"window_days must be positive; got {config.window_days}")
+
+    if config.target <= 0.0:
+        raise ValueError(f"SLO target must be greater than 0; got {config.target}")
+    if config.target >= 100.0:
+        raise ValueError(
+            f"SLO target must be less than 100 because 100% leaves no error budget; got {config.target}"
+        )
+
     target_decimal = config.target / 100.0
     window_minutes = config.window_days * 24 * 60
     total_minutes = (1.0 - target_decimal) * window_minutes

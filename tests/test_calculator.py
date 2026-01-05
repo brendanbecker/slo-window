@@ -44,3 +44,31 @@ def test_calculate_error_budget_known_values(target, window_days, expected_minut
     assert budget.total_minutes == pytest.approx(expected_minutes)
     assert budget.window_minutes == pytest.approx(window_days * 24 * 60)
     assert budget.target_decimal == pytest.approx(target / 100)
+
+
+@pytest.mark.parametrize("target", [-1.0, 0.0])
+def test_calculate_error_budget_rejects_non_positive_target(target):
+    config = SLOConfig(target=target, window_days=30)
+
+    with pytest.raises(ValueError) as excinfo:
+        calculate_error_budget(config)
+
+    assert "greater than 0" in str(excinfo.value)
+
+
+def test_calculate_error_budget_rejects_full_target():
+    config = SLOConfig(target=100.0, window_days=30)
+
+    with pytest.raises(ValueError) as excinfo:
+        calculate_error_budget(config)
+
+    assert "less than 100" in str(excinfo.value)
+
+
+def test_calculate_error_budget_rejects_non_positive_window():
+    config = SLOConfig(target=99.9, window_days=0)
+
+    with pytest.raises(ValueError) as excinfo:
+        calculate_error_budget(config)
+
+    assert "window_days must be positive" in str(excinfo.value)

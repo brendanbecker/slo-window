@@ -63,9 +63,24 @@
 **Notes:** Parameterized pytest coverage guards each known-good combination
 
 ### Section 4: Input Validation
-- [ ] Validate target range
-- [ ] Validate window is positive
-- [ ] Add helpful error messages
+### TASK-009: Validate SLO target range  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Rejects targets ≤ 0 with a clear error
+- Rejects a 100% target because it leaves no error budget
+**Notes:** Added guards in `calculate_error_budget` so the target must stay between 0 and 100.
+
+### TASK-010: Ensure window duration is positive  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- `window_days` must be greater than zero before any calculations run
+**Notes:** Calculates durations only after validating the configured window.
+
+### TASK-011: Provide helpful validation errors  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Error messages explain why inputs are rejected (target bounds, no budget at 100%, and window positivity)
+**Notes:** Added descriptive `ValueError` messaging and matching tests to keep behaviors obvious.
 
 ## Acceptance Criteria
 - [ ] Calculations match known values
