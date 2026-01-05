@@ -1,0 +1,11 @@
+{
+  "id": "FEAT-004",
+  "title": "Add batch preset runner for slo-window combos",
+  "component": "cli",
+  "priority": "P2",
+  "status": "new",
+  "created_date": "2026-01-04",
+  "created_by": "create-work-item skill",
+  "description": "Add a preset-driven runner that reuses existing compute and formatter logic so multiple target/window/budget triples can be executed with a single command.",
+  "labels": ["feature", "cli", "presets"]
+}
