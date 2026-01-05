@@ -79,8 +79,19 @@
 **Notes:** `__main__` imports `main()` and exits with its return code for entry-point compatibility.
 
 ### Section 5: Entry Point
-- [ ] Update `pyproject.toml`
-- [ ] Test both invocation methods
+- [x] Update `pyproject.toml`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Entry point script declared and UV knows to install it
+- Builds can run once packaging metadata is available
+**Notes:** Added `[build-system]` metadata plus `[tool.uv]` with `package = true` so future `uv sync`/`uv run slo-window` commands can install the console script when build dependencies are accessible.
+
+- [ ] Test both invocation methods  FAILED - 2026-01-04
+**Status:** BLOCKED
+**Acceptance Criteria:**
+- `python -m slo_window --target 99.9` executes correctly
+- `slo-window --target 99.9` runs the console script
+**Notes:** Manually ran `PYTHONPATH=src python -m slo_window --target 99.9` (produced the Rich table twice) and `PYTHONPATH=src pytest tests/test_cli.py`. Installing the package to exercise `slo-window` fails because both `uv sync` and `pip install -e .` require downloading `setuptools`/`wheel`, and the restricted network/PEP 668 environment blocks that step (error: unable to reach `pypi.org/simple/setuptools/` and invalid cross-device links while building wheels). Without those packages present, the console script cannot be materialized, so full invocation testing must wait for network access.
 
 ## Acceptance Criteria
 - [ ] Human format readable
