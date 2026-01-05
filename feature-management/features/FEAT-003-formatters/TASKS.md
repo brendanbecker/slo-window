@@ -91,7 +91,7 @@
 **Acceptance Criteria:**
 - `python -m slo_window --target 99.9` executes correctly
 - `slo-window --target 99.9` runs the console script
-**Notes:** Manually ran `PYTHONPATH=src python -m slo_window --target 99.9` (produced the Rich table twice) and `PYTHONPATH=src pytest tests/test_cli.py`. Installing the package to exercise `slo-window` fails because both `uv sync` and `pip install -e .` require downloading `setuptools`/`wheel`, and the restricted network/PEP 668 environment blocks that step (error: unable to reach `pypi.org/simple/setuptools/` and invalid cross-device links while building wheels). Without those packages present, the console script cannot be materialized, so full invocation testing must wait for network access.
+**Notes:** Verified `PYTHONPATH=src python -m slo_window --target 99.9` (plain table output) and `PYTHONPATH=src pytest tests/test_cli.py`. Recreated `.venv` to get a clean environment but `uv run slo-window --target 99.9` still fails (permissions when reading `~/.cache/uv/sdists-v9/.git` and hurt when the UV-managed Python cannot load `encodings`). Installing the package with `.venv/bin/python -m pip install -e .` also fails because pip cannot download `setuptools>=65.5.0` over the restricted network (`Failed to establish a new connection` / `No matching distribution found`). Without `setuptools`/`wheel`, UV/pip cannot materialize the console script, so the `slo-window` invocation remains blocked.
 
 ## Acceptance Criteria
 - [ ] Human format readable
