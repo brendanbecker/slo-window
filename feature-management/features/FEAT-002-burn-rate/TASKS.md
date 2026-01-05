@@ -32,8 +32,19 @@
 **Notes:** Added `parse_custom_windows` to `src/slo_window/calculator.py` with normalization and validation logic that leverages the default window map.
 
 ### Section 3: Burn Rate Calculation
-- [ ] Implement `calculate_burn_rates()`
-- [ ] Add unit tests with known values
+#### TASK-005: Implement `calculate_burn_rates()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Build thresholds for every configured window using the `burn_rate × error_budget_ratio × duration` formula
+- Emit `AlertWindow` instances with both minute and Prometheus ratio representations
+**Notes:** Added `calculate_burn_rates` in `src/slo_window/calculator.py`, guarding against invalid inputs and computing threshold ratios from the budget.
+
+#### TASK-006: Add unit tests with known values  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Verify the default Google SRE windows yield the expected thresholds and ratios
+- Confirm custom window tuples compute thresholds as expected
+**Notes:** Added `tests/test_burn_rate.py` and ran `uv run pytest tests/test_calculator.py tests/test_burn_rate.py` (via `UV_CACHE_DIR=.uv-cache`, `PYTHONPATH=src`) to cover the new logic.
 
 ### Section 4: Full Pipeline
 - [ ] Implement `compute_all()`

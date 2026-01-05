@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from slo_window.models import ErrorBudget, SLOConfig
+from slo_window.models import AlertWindow, ErrorBudget, SLOConfig
 
 
 DEFAULT_WINDOWS: list[tuple[str, int, float]] = [
@@ -92,3 +92,37 @@ def calculate_error_budget(config: SLOConfig) -> ErrorBudget:
         target_decimal=target_decimal,
         window_minutes=window_minutes,
     )
+
+
+def calculate_burn_rates(budget: ErrorBudget, windows: list[tuple[str, int, float]]) -> list[AlertWindow]:
+    """Build alert window thresholds based on the provided burn rates."""
+
+    if windows is None:
+        raise ValueError("windows must be provided")
+
+    if budget.window_minutes <= 0:
+        raise ValueError("budget.window_minutes must be positive")
+
+    error_budget_ratio = budget.total_minutes / budget.window_minutes
+    results: list[AlertWindow] = []
+
+    for name, duration, burn_rate in windows:
+        if duration <= 0:
+            raise ValueError("window duration must be positive")
+        if burn_rate <= 0:
+            raise ValueError("burn_rate must be positive")
+
+        threshold_minutes = burn_rate * error_budget_ratio * duration
+        threshold_ratio = threshold_minutes / duration
+
+        results.append(
+            AlertWindow(
+                name=name,
+                duration_minutes=duration,
+                burn_rate=burn_rate,
+                error_threshold_minutes=threshold_minutes,
+                error_threshold_ratio=threshold_ratio,
+            )
+        )
+
+    return results
