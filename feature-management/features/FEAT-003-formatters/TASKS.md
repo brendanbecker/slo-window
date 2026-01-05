@@ -24,8 +24,19 @@
 **Notes:** Gracefully falls back to plain text when rich is unavailable.
 
 ### Section 2: JSON Formatter
-- [ ] Implement `format_json()`
-- [ ] Add unit test
+- [x] Implement `format_json()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Emit every field from `BurnRateResult` (config, error budget, windows)
+- Provide derived threshold seconds to match example schema
+**Notes:** Added `format_json` that flattens the result into a descriptive payload and pretty-prints via `json.dumps`.
+
+- [x] Add unit test  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- JSON test suite validates structure and derived values
+- Output stays pretty-printed for readability
+**Notes:** Added `tests/test_formatters.py` that parses the formatter output, checks all keys, and ensures indentation is preserved.
 
 ### Section 3: Prometheus Formatter
 - [ ] Implement `format_prometheus()`

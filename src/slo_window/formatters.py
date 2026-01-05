@@ -1,7 +1,8 @@
-"""Human output formatter for burn rate results."""
+"""Formatting utilities for burn rate results."""
 
 from __future__ import annotations
 
+import json
 from typing import Iterable
 
 from slo_window.models import AlertWindow, BurnRateResult
@@ -33,6 +34,34 @@ def format_human(result: BurnRateResult) -> str:
         return _render_rich(header, rule_line, budget_line, rows)
 
     return _render_plain(header, rule_line, budget_line, rows)
+
+
+def format_json(result: BurnRateResult) -> str:
+    """Serialize the burn rate result to pretty-printed JSON."""
+
+    payload = {
+        "slo_target": result.config.target,
+        "window_days": result.config.window_days,
+        "budget_consumption": result.config.budget_consumption,
+        "error_budget_minutes": result.budget.total_minutes,
+        "target_decimal": result.budget.target_decimal,
+        "window_minutes": result.budget.window_minutes,
+        "windows": [_serialize_window(window) for window in result.windows],
+    }
+
+    return json.dumps(payload, indent=2)
+
+
+def _serialize_window(window: AlertWindow) -> dict[str, float | int | str]:
+    seconds = window.error_threshold_minutes * 60
+    return {
+        "name": window.name,
+        "duration_minutes": window.duration_minutes,
+        "burn_rate": window.burn_rate,
+        "threshold_minutes": window.error_threshold_minutes,
+        "threshold_seconds": seconds,
+        "threshold_ratio": window.error_threshold_ratio,
+    }
 
 
 def _build_header(result: BurnRateResult) -> str:
