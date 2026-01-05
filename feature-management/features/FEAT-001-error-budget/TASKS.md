@@ -47,8 +47,20 @@
 **Notes:** pytest suite now exercises the new helper and guards bad inputs
 
 ### Section 3: Error Budget Calculation
-- [ ] Implement `calculate_error_budget()`
-- [ ] Add unit tests with known values
+### TASK-007: Implement `calculate_error_budget()`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Converts the configured percentage target to a decimal
+- Calculates window and error budget minutes using the new models
+- Returns a populated `ErrorBudget` dataclass for downstream consumers
+**Notes:** Pure function computes minutes for any supplied `SLOConfig`
+
+### TASK-008: Add unit tests with known values  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Verifies 99.9% / 30d, 99.99% / 30d, and 99.95% / 7d budgets match the Google SRE references
+- Ensures `window_minutes` and `target_decimal` are set correctly
+**Notes:** Parameterized pytest coverage guards each known-good combination
 
 ### Section 4: Input Validation
 - [ ] Validate target range

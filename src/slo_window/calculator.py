@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from slo_window.models import ErrorBudget, SLOConfig
+
 
 def parse_window(window_str: str) -> int:
     """Return the window size in whole days from a window string.
@@ -36,3 +38,17 @@ def parse_window(window_str: str) -> int:
         return value // 24
 
     raise ValueError("window_str must end with 'd' or 'h'")
+
+
+def calculate_error_budget(config: SLOConfig) -> ErrorBudget:
+    """Compute the error budget values for a given SLO configuration."""
+
+    target_decimal = config.target / 100.0
+    window_minutes = config.window_days * 24 * 60
+    total_minutes = (1.0 - target_decimal) * window_minutes
+
+    return ErrorBudget(
+        total_minutes=total_minutes,
+        target_decimal=target_decimal,
+        window_minutes=window_minutes,
+    )

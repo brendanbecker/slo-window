@@ -1,8 +1,9 @@
-"""Unit tests covering window parsing requirements."""
+"""Unit tests covering calculator functionality."""
 
 import pytest
 
-from slo_window.calculator import parse_window
+from slo_window.calculator import calculate_error_budget, parse_window
+from slo_window.models import SLOConfig
 
 
 def test_parse_window_days():
@@ -25,3 +26,21 @@ def test_parse_window_handles_whitespace_and_case():
 def test_parse_window_invalid_values(window_str):
     with pytest.raises(ValueError):
         parse_window(window_str)
+
+
+@pytest.mark.parametrize(
+    ("target", "window_days", "expected_minutes"),
+    [
+        (99.9, 30, 43.2),
+        (99.99, 30, 4.32),
+        (99.95, 7, 5.04),
+    ],
+)
+def test_calculate_error_budget_known_values(target, window_days, expected_minutes):
+    config = SLOConfig(target=target, window_days=window_days)
+
+    budget = calculate_error_budget(config)
+
+    assert budget.total_minutes == pytest.approx(expected_minutes)
+    assert budget.window_minutes == pytest.approx(window_days * 24 * 60)
+    assert budget.target_decimal == pytest.approx(target / 100)
