@@ -5,9 +5,24 @@
 ## Progress
 
 ### Section 1: Data Models
-- [ ] Create `src/slo_window/models.py`
-- [ ] Define `SLOConfig` dataclass
-- [ ] Define `ErrorBudget` dataclass
+### TASK-001: Create `src/slo_window/models.py`  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Module hosts `SLOConfig` and `ErrorBudget` dataclasses as specified
+- Structure is ready to serve the upcoming calculation logic
+**Notes:** Added the package so downstream steps can import the models
+
+### TASK-002: Define `SLOConfig` dataclass  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Includes `target: float`, `window_days: int`, and `budget_consumption: float` with default `0.02`
+**Notes:** Field docstrings clarify the expected units and default behavior
+
+### TASK-003: Define `ErrorBudget` dataclass  COMPLETED - 2026-01-04
+**Status:** DONE
+**Acceptance Criteria:**
+- Contains `total_minutes`, `target_decimal`, and `window_minutes` as floats
+**Notes:** Lightweight dataclass records the key outcome values for the calculator
 
 ### Section 2: Window Parsing
 - [ ] Create `src/slo_window/calculator.py`
